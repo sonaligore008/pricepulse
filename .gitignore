@@ -1,0 +1,17 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Debug file (development only)
+backend/debug_selectors.py
+
+# Chrome extension build artifacts
+extension/icons/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code settings
+.vscode/
