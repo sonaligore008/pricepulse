@@ -1,125 +1,235 @@
-⚡ Price Pulse — Chrome Extension Price Comparator
-A Chrome extension that compares product prices across Amazon and Flipkart in real time. Open any product page, click the extension, and instantly see which platform offers the better deal.
+# ⚡ Price Pulse — Chrome Extension Price Comparator
 
+A Chrome Extension that compares product prices across **Amazon** and **Flipkart** in real time. Open any product page, click the extension, and instantly see which platform offers the better deal.
 
-### Result after Comparing Prices
-![Result ](Screenshots/Image5.png)
+---
 
+## 📸 Result After Comparing Prices
 
-🚀 Features
-One-click comparison — click the extension on any Amazon or Flipkart product page
-Auto product detection — reads the product name directly from the page
-Parallel scraping — searches both sites simultaneously, not one by one
-Best price badge — highlights the cheaper option automatically
-Direct links — click any result to open that product page directly
-Smart name cleaner — strips marketing noise from titles to improve search accuracy
-Retry logic — handles Amazon rate limiting with automatic retries
+![Result](Screenshots/Image5.png)
 
-🛠️ Tech Stack
-LayerTechnologyChrome ExtensionHTML, CSS, JavaScriptBackend APIPython, FastAPIWeb ScrapingPlaywright (headless Chromium)ConcurrencyThreadPoolExecutor (parallel scraping)
-📁 Project Structure
+---
+
+## 🚀 Features
+
+* **One-click comparison** — Compare prices directly from any Amazon or Flipkart product page.
+* **Auto product detection** — Reads the product name directly from the webpage.
+* **Parallel scraping** — Searches both platforms simultaneously.
+* **Best Price Badge** — Highlights the cheaper option automatically.
+* **Direct product links** — Open the product page directly from the results.
+* **Smart title cleaning** — Removes marketing noise from product names.
+* **Retry logic** — Handles Amazon rate-limiting with automatic retries.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer            | Technology                     |
+| ---------------- | ------------------------------ |
+| Chrome Extension | HTML, CSS, JavaScript          |
+| Backend API      | Python, FastAPI                |
+| Web Scraping     | Playwright (Headless Chromium) |
+| Concurrency      | ThreadPoolExecutor             |
+
+---
+
+## 📁 Project Structure
+
+```text
 price-pulse/
+│
 ├── backend/
-│   ├── main.py          # FastAPI server — receives requests, returns prices
-│   ├── scraper.py       # Playwright scrapers for Amazon and Flipkart
-│   └── requirements.txt # Python dependencies
-└── extension/
-├── manifest.json    # Chrome extension config
-├── popup.html       # Popup window UI
-├── popup.js         # Button logic and API calls
-└── content.js       # Reads product name from the current page
-⚙️ Setup & Installation
-Prerequisites
-Python 3.10+
-Google Chrome browser
+│   ├── main.py
+│   ├── scraper.py
+│   └── requirements.txt
+│
+├── extension/
+│   ├── manifest.json
+│   ├── popup.html
+│   ├── popup.js
+│   └── content.js
+│
+├── Screenshots/
+│   ├── Image1.png
+│   ├── Image2.png
+│   ├── Image3.png
+│   ├── Image4.png
+│   └── Image5.png
+│
+└── README.md
+```
 
-Git
-Clone the repository
-git clone https://github.com/shivprasad000/Price-Pulse
+---
+
+## ⚙️ Setup & Installation
+
+### Prerequisites
+
+* Python 3.10+
+* Google Chrome
+* Git
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/sonaligore008/price.pulse_extension.git
 cd price-pulse
+```
 
-Install Python dependencies
-bashcd backend
+### Install Dependencies
+
+```bash
+cd backend
+
 pip install fastapi uvicorn playwright
-playwright install chromium
 
-Start the backend server
-bashuvicorn main:app --reload
+playwright install chromium
+```
+
+### Start the Backend Server
+
+```bash
+uvicorn main:app --reload
+```
+
 You should see:
+
+```text
 INFO: Uvicorn running on http://127.0.0.1:8000
 INFO: Application startup complete.
-Keep this terminal open while using the extension.
+```
 
-Load the extension in Chrome
-Open Chrome and go to chrome://extensions
-Enable Developer mode (top right toggle)
-Click Load unpacked
-Select the extension folder from this project
-Pin the Price Pulse extension to your toolbar
+Keep this terminal running while using the extension.
 
-🧪 How to Use
-Make sure the backend is running (uvicorn main:app --reload)
-Go to any product page on Amazon.in or Flipkart.com
-Click the ⚡ Price Pulse icon in your Chrome toolbar
-The product name auto-fills from the page
-Click Compare
-See prices from both platforms with the BEST PRICE badge on the cheaper one
-Click any card to open that product directly
+### Load the Extension in Chrome
 
-🔧 How It Works
-User clicks Compare
-↓
-Extension reads product name from page DOM (content.js)
-↓
-HTTP POST to FastAPI backend → /compare
-↓
-Backend cleans product name (removes marketing noise)
-↓
-2 parallel Playwright browsers launch simultaneously
-↓
-Amazon scraper:                    Flipkart scraper:
-Search page → product page         Search page → product page
-Extract price                       Extract price
-↓                                   ↓
-Results combined into JSON
-↓
-Popup displays prices + best badge
+1. Open `chrome://extensions`
+2. Enable **Developer Mode**
+3. Click **Load unpacked**
+4. Select the `extension` folder
+5. Pin **Price Pulse** to the Chrome toolbar
 
-📸 Screenshots/Steps
+---
 
-Step 1: Open the E-commerce website and your product in chrome browser after installing Extension.
+## 🧪 How to Use
+
+1. Start the backend server.
+2. Open any product page on Amazon or Flipkart.
+3. Click the **⚡ Price Pulse** extension icon.
+4. The product name will be automatically detected.
+5. Click **Compare**.
+6. View prices from both platforms.
+7. Click any result to open the product directly.
+
+---
+
+## 🔧 How It Works
+
+### Step 1: Product Detection
+
+The extension reads the product title directly from the current Amazon or Flipkart page using `content.js`.
+
+### Step 2: Backend Request
+
+The detected product name is sent to the FastAPI backend through a POST request.
+
+### Step 3: Product Name Cleaning
+
+The backend removes unnecessary marketing keywords and normalizes the title for accurate matching.
+
+### Step 4: Parallel Scraping
+
+Two Playwright browsers launch simultaneously:
+
+* Amazon Scraper
+* Flipkart Scraper
+
+### Step 5: Price Extraction
+
+Both scrapers search for the product and extract live pricing information.
+
+### Step 6: Result Comparison
+
+The backend compares prices, identifies the cheaper option, and returns the results.
+
+### Step 7: Display Results
+
+The extension popup displays both prices and highlights the **BEST PRICE** automatically.
+
+---
+
+## 📸 Screenshots
+
+### Step 1: Open Product Page
+
+Open an Amazon or Flipkart product page after installing the extension.
+
 ![Step 1](Screenshots/Image1.png)
 
-Step 2:Click on the Extenssion button(puzzle)
+### Step 2: Open Extensions Menu
+
+Click the Chrome Extensions (Puzzle) icon.
+
 ![Step 2](Screenshots/Image2.png)
 
-Step 3:Click on Price Pulse option
+### Step 3: Select Price Pulse
+
+Click the **Price Pulse** extension.
+
 ![Step 3](Screenshots/Image3.png)
 
-Step 4:Click on Compare
+### Step 4: Compare Prices
+
+Click the **Compare** button.
+
 ![Step 4](Screenshots/Image4.png)
 
-Step 5:You Will see the Result and if you want to go on that particular website then just click the website option.
-![Step 4](Screenshots/Image5.png)
+### Step 5: View Results
 
+See prices from both platforms and open any product directly by clicking its card.
 
-⚠️ Known Limitations
-Backend must run locally — the Python server needs to be running before using the extension
-Amazon inconsistency — Amazon occasionally blocks headless browsers; retry logic handles this but may sometimes return N/A
-Slow response — scraping 2 sites takes 15–25 seconds due to full page loads
-Flipkart CSS selectors — Flipkart periodically changes their class names, which may require selector updates
+![Step 5](Screenshots/Image5.png)
 
-🔮 Future Enhancements
-Price history graph (store prices in SQLite over time)
-Price drop alerts via email or notification
-Faster scraping using site search APIs instead of full page loads
-Deploy backend to cloud (Railway/Render) so no local setup is needed
-Support more platforms (Tata CLiQ, Vijay Sales)
-Auto-start backend without opening a terminal
+---
 
-🤝 Contributing
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
-📄 License
+## ⚠️ Known Limitations
+
+* Backend must run locally before using the extension.
+* Amazon may occasionally block headless browsers.
+* Scraping can take 15–25 seconds due to page loading.
+* Flipkart occasionally changes CSS selectors, requiring updates.
+
+---
+
+## 🔮 Future Enhancements
+
+* Price History Tracking
+* Price Drop Alerts
+* Email & Browser Notifications
+* Faster API-Based Searches
+* Cloud Deployment (Railway/Render)
+* Support for More E-commerce Platforms
+* Automatic Backend Startup
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Open a Pull Request.
+
+---
+
+## 📄 License
+
 This project is developed for educational and learning purposes.
-👨‍💻 Author
-Shivprasad Baraskar
+
+---
+
+## 👨‍💻 Author
+
+**Sonali Gore**
