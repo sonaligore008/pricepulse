@@ -72,7 +72,7 @@ price-pulse/
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/sonaligore008/price.pulse_extension.git
+git clone https://github.com/sonaligore008/pricepulse
 cd price-pulse
 ```
 
